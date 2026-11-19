@@ -11,7 +11,12 @@ from database import engine
 # Exclude internal or meta tables from schema retrieval
 EXCLUDED_TABLES = {"query_history", "sqlite_sequence"}
 
-CHROMA_DIR = Path(__file__).resolve().parent / "chroma_db"
+is_serverless = bool(os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"))
+if is_serverless:
+    CHROMA_DIR = Path("/tmp/chroma_db")
+else:
+    CHROMA_DIR = Path(__file__).resolve().parent / "chroma_db"
+
 os.makedirs(CHROMA_DIR, exist_ok=True)
 
 # Built-in local default embedding function (all-MiniLM-L6-v2 ONNX, zero external API key needed)
