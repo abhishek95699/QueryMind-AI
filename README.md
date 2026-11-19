@@ -6,7 +6,7 @@
 
 ---
 
-## 👥 Built by **The Defaulters**
+## 👥 Built by **The Dynamite**
 - **Abhishek Yadav**
 - **Arpita Thakur**
 - **Anushka Yadav**
